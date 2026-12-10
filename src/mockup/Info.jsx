@@ -1,6 +1,13 @@
 import { Button, Box, Typography } from "@mui/material";
 
-export default function Info({ content, colors, active, maximized, onChange }) {
+export default function Info({
+    content,
+    colors,
+    fonts,
+    active,
+    maximized,
+    onChange,
+}) {
     const transitionS = {
         transition:
             "margin 0.6s ease-in-out, opacity 0.6s ease-in-out, all 0.3s ease",
@@ -23,7 +30,7 @@ export default function Info({ content, colors, active, maximized, onChange }) {
                     opacity: active ? 1 : 0.0,
                     zIndex: -1,
                     textTransform: "none",
-                    fontFamily: "Manrope, sans-serif",
+                    fontFamily: fonts.secondary,
                     visibility: active ? "visible" : "hidden",
                     transform: active ? `translateY(100%)` : "none",
                     ...transitionS,
@@ -49,7 +56,7 @@ export default function Info({ content, colors, active, maximized, onChange }) {
                     opacity: active ? 1 : 0.0,
                     zIndex: -1,
                     textTransform: "none",
-                    fontFamily: "Manrope, sans-serif",
+                    fontFamily: fonts.secondary,
                     border: `1px solid ${colors.brd}`,
                     visibility: active ? "visible" : "hidden",
                     ...transitionS,

@@ -43,7 +43,8 @@ export default function PdfViewport({ content, maximized, onLoad }) {
             ref={containerRef}
             sx={{
                 width: "100%",
-                maxHeight: "inherit",
+                // maxHeight: "inherit",
+                height: "100.5%",
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",

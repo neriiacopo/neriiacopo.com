@@ -41,7 +41,7 @@ export function getDeviceType() {
     // Screen size fallback
     const isMobileScreen = window.matchMedia("(max-width: 767px)").matches;
     const isTabletScreen = window.matchMedia(
-        "(min-width: 768px) and (max-width: 1024px)"
+        "(min-width: 768px) and (max-width: 1024px)",
     ).matches;
 
     const isMobile = (isMobileUA || isMobileScreen) && !isIPad;
@@ -54,4 +54,10 @@ export function getDeviceType() {
 
 export function getDeviceInfo() {
     return { ...getDeviceType(), platform: detectPlatform() };
+}
+
+export function parseYear(year) {
+    if (!year) return new Date(0);
+    const [y, m] = String(year).split("-");
+    return new Date(Number(y), m ? Number(m) - 1 : 0, 1);
 }

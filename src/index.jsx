@@ -9,6 +9,7 @@ import About from "./About";
 import { useState, useEffect } from "react";
 import { useStore } from "./store/useStore";
 import theme from "./theme.js";
+import { parseYear } from "./utils";
 
 function Index() {
     const [manifest, setManifest] = useState([]);
@@ -39,7 +40,7 @@ function Index() {
                     if (theme.isDesktop || theme.isTablet) {
                         el.position.top =
                             Math.floor(
-                                Math.random() * ((screenDims.height / 5) * 3)
+                                Math.random() * ((screenDims.height / 5) * 3),
                             ) +
                             screenDims.height / 5;
                     } else {
@@ -64,10 +65,13 @@ function Index() {
                     // el.position.top = "500";
                     // el.position.left = "600";
                 });
-                setManifest(data.sort(() => Math.random() - 0.5));
-                useStore.setState({
-                    manifest: data.sort(() => Math.random() - 0.5),
-                });
+
+                const sorted = [...data].sort(
+                    (a, b) => parseYear(a.year) - parseYear(b.year),
+                );
+
+                setManifest(sorted);
+                useStore.setState({ manifest: sorted });
             })
             .catch((error) => {
                 console.error("Error fetching manifest:", error);

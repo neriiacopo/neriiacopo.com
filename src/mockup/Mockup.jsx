@@ -7,7 +7,8 @@ import Header from "./Header";
 import Info from "./Info";
 import ChromeViewport from "./ChromeViewport";
 import PdfViewport from "./PdfViewport";
-import { m } from "framer-motion";
+import ImageViewport from "./ImageViewport";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function Mockup({
     content = {
@@ -28,6 +29,7 @@ export default function Mockup({
     const nodeRef = useRef(null);
     const theme = useTheme();
     const colors = theme.colors;
+    const fonts = theme.fonts;
     const [closed, setClosed] = useState(false);
     const [loaded, setLoaded] = useState(false);
     const [maximized, setMaximized] = useState(false);
@@ -36,6 +38,30 @@ export default function Mockup({
         x: position.left,
         y: position.top,
     });
+    const [refreshKey, setRefreshKey] = useState(0);
+    const [zoomLevel, setZoomLevel] = useState(1);
+    const controlBarRef = useRef(null);
+    const [navButtonSize, setNavButtonSize] = useState(40);
+    const ZOOM_MIN = 0.5;
+    const ZOOM_MAX = 1.5;
+    const ZOOM_STEP = 0.1;
+
+    const handleRefresh = () => {
+        setRefreshKey((prev) => prev + 1);
+        setZoomLevel(1);
+    };
+
+    const handleZoomIn = () => {
+        setZoomLevel((prev) =>
+            Math.min(Math.round((prev + ZOOM_STEP) * 100) / 100, ZOOM_MAX),
+        );
+    };
+
+    const handleZoomOut = () => {
+        setZoomLevel((prev) =>
+            Math.max(Math.round((prev - ZOOM_STEP) * 100) / 100, ZOOM_MIN),
+        );
+    };
 
     const backImgS = {
         backgroundImage: content.imgUrl
@@ -77,6 +103,19 @@ export default function Mockup({
         }
     }, []);
 
+    // keep the img-viewport nav buttons the same width as the header's
+    // control-bar height (excluding the navigation bar)
+    useEffect(() => {
+        const el = controlBarRef.current;
+        if (!el) return;
+        const updateSize = () =>
+            setNavButtonSize(el.getBoundingClientRect().height);
+        updateSize();
+        const observer = new ResizeObserver(updateSize);
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, []);
+
     const dims = {
         web: {
             width: "33vw",
@@ -84,9 +123,19 @@ export default function Mockup({
             minHeight: "auto",
         },
         pdf: {
-            width: "25vw",
+            width: "21vw",
             minWidth: isMobile ? "auto" : "350px",
-            minHeight: "50vh",
+            minHeight: "29vw",
+        },
+        img: {
+            width: "25vw",
+            minWidth: isMobile ? "auto" : "500px",
+            minHeight: "25vw",
+        },
+        git: {
+            width: "25vw",
+            minWidth: isMobile ? "auto" : "500px",
+            minHeight: "25vw",
         },
         // image: { width: 800, height: 600 },
     };
@@ -95,8 +144,8 @@ export default function Mockup({
         closed || minimized
             ? "auto"
             : maximized
-            ? "80vw"
-            : dims[content.type].width;
+              ? "80vw"
+              : dims[content.type].width;
 
     const mS = "1vw";
 
@@ -148,6 +197,10 @@ export default function Mockup({
                         transition: "transform 0.3s ease, opacity 1s",
                         opacity: loaded ? 1 : 0,
                         pointerEvents: "auto",
+                        boxShadow: active
+                            ? "0px 0px 20px rgba(0,0,0,0.5)"
+                            : "0px 0px 10px rgba(0,0,0,0.4)",
+                        borderRadius: closed || minimized ? "1000px" : 2,
                     }}
                 >
                     <Paper
@@ -161,8 +214,14 @@ export default function Mockup({
                             maxWidth: w,
                             maxHeight: maximized
                                 ? "90vh"
-                                : dims[content.type].minHeight,
-                            height: maximized ? "90vh" : "auto",
+                                : closed || minimized
+                                  ? "auto"
+                                  : dims[content.type].minHeight,
+                            height: maximized
+                                ? "90vh"
+                                : closed || minimized
+                                  ? "auto"
+                                  : dims[content.type].minHeight,
 
                             transformOrigin: "center",
 
@@ -192,6 +251,11 @@ export default function Mockup({
                             setClosed={setClosed}
                             minimized={minimized}
                             setMinimized={setMinimized}
+                            onRefresh={handleRefresh}
+                            zoomLevel={zoomLevel}
+                            onZoomIn={handleZoomIn}
+                            onZoomOut={handleZoomOut}
+                            controlBarRef={controlBarRef}
                         />
 
                         {!isMobile && (
@@ -213,13 +277,16 @@ export default function Mockup({
                                 }}
                                 className="drag-handle"
                             >
-                                {closed || minimized ? null : content.type ==
-                                  "web" ? (
+                                {closed || minimized ? (
+                                    <></>
+                                ) : content.type == "web" ? (
                                     <ChromeViewport
                                         content={content}
                                         colors={colors}
                                         maximized={maximized}
                                         onLoad={setLoaded}
+                                        refreshKey={refreshKey}
+                                        zoomLevel={zoomLevel}
                                     />
                                 ) : content.type == "pdf" ? (
                                     <PdfViewport
@@ -228,6 +295,16 @@ export default function Mockup({
                                         maximized={maximized}
                                         onLoad={setLoaded}
                                         active={active}
+                                    />
+                                ) : content.type == "img" ? (
+                                    <ImageViewport
+                                        content={content}
+                                        colors={colors}
+                                        maximized={maximized}
+                                        onLoad={setLoaded}
+                                        refreshKey={refreshKey}
+                                        zoomLevel={zoomLevel}
+                                        navButtonSize={navButtonSize}
                                     />
                                 ) : null}
                             </Box>
@@ -244,6 +321,7 @@ export default function Mockup({
                             <Info
                                 content={content}
                                 colors={colors}
+                                fonts={fonts}
                                 active={active}
                                 maximized={maximized}
                                 onChange={onChange}

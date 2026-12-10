@@ -22,6 +22,11 @@ if (rootStyle) {
     }
 }
 
+const fonts = {
+    primary: "Roboto, sans-serif",
+    secondary: "Manrope, sans-serif",
+};
+
 const colorsBig = {
     light: {
         main: imgBackground ? "transparent" : "rgba(224,224,224)",
@@ -43,16 +48,80 @@ const colorsBig = {
     },
 };
 
+const shadow = "0px 8px 16px rgba(0, 0, 0, 0.5)";
+
 const colors = colorsBig[mode];
 
 document.body.style.background = colors.background;
 
 let theme = createTheme({
     colors,
+    fonts,
     isMobile: device.isMobile,
     isTablet: device.isTablet,
     isDesktop: device.isDesktop,
     platform: device.platform,
+    typography: {
+        fontFamily: '"Roboto", sans-serif',
+    },
+
+    components: {
+        MuiPaper: {
+            styleOverrides: {
+                root: {
+                    color: colors.text,
+                    backgroundColor: colors.background,
+                    p: 1,
+                    px: 2,
+                    borderRadius: "10px",
+                    textTransform: "none",
+                    fontFamily: fonts.secondary,
+                    border: `1px solid ${colors.brd}`,
+                },
+            },
+        },
+        MuiMenuItem: {
+            styleOverrides: {
+                root: {
+                    fontFamily: fonts.secondary,
+                    color: colors.text,
+                    "&:hover": {
+                        backgroundColor: "#333333",
+                    },
+                    "&.Mui-selected": {
+                        backgroundColor: "#222222",
+                        color: colors.text,
+                        "&:hover": {
+                            backgroundColor: "#444444",
+                        },
+                    },
+                },
+            },
+        },
+        MuiListItemIcon: {
+            styleOverrides: {
+                root: {
+                    color: colors.btns,
+                    minWidth: "40px",
+                },
+            },
+        },
+        MuiListItemText: {
+            styleOverrides: {
+                root: {
+                    color: "inherit",
+                    fontSize: "2px",
+                },
+            },
+        },
+        MuiIconButton: {
+            styleOverrides: {
+                root: {
+                    color: colors.btns,
+                },
+            },
+        },
+    },
 });
 
 export default theme;

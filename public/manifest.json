@@ -1,9 +1,11 @@
 [
     {
         "type": "web",
+        "meta": { "tag": "research", "nature": "commissioned" },
         "title": "Digital F(r)ictions",
         "imgUrl": "digital-frictions.png",
         "pageUrl": "https://www.digital-frictions.com/",
+        "year": "2025-05",
         "dims": {
             "width": 1919,
             "height": 1060
@@ -12,10 +14,11 @@
     },
     {
         "type": "web",
+        "meta": { "tag": "app", "nature": "personal" },
         "title": "Fly-Meet",
         "imgUrl": "fly-meet.png",
-        "gifUrl": "/gif/flymeet3.gif",
         "pageUrl": "https://www.fly-meet.com/",
+        "year": "2020-06",
         "dims": {
             "width": 1919,
             "height": 1060
@@ -24,9 +27,11 @@
     },
     {
         "type": "web",
+        "meta": { "tag": "app", "nature": "commissioned" },
         "title": "3D Visibility study",
         "imgUrl": "3d-visibility.png",
         "pageUrl": "https://neriiacopo.github.io/webviewer-3Dvisibility/index",
+        "year": "2021-09",
         "dims": {
             "width": 1919,
             "height": 1060
@@ -35,9 +40,11 @@
     },
     {
         "type": "web",
+        "meta": { "tag": "website", "nature": "academia" },
         "title": "Multipli(city)",
         "imgUrl": "multipli-city.png",
         "pageUrl": "https://multipli-city.github.io/2023-24/",
+        "year": "2023-10",
         "dims": {
             "width": 1919,
             "height": 1060
@@ -46,9 +53,11 @@
     },
     {
         "type": "web",
+        "meta": { "tag": "research", "nature": "academia" },
         "title": "Cities Matchmaking",
         "imgUrl": "greening-cities.png",
         "pageUrl": "https://neriiacopo.github.io/CitiesMatchMaking-viz/",
+        "year": "2023-01",
         "dims": {
             "width": 1919,
             "height": 1060
@@ -57,21 +66,25 @@
     },
     {
         "type": "web",
+        "meta": { "tag": "website", "nature": "commissioned" },
         "title": "Emerging Assemblages",
         "imgUrl": "kosovo-biennial.png",
         "pageUrl": "https://2025.pavilionofkosovo.com/",
         "mobileUrl": "https://2025.pavilionofkosovo.com/",
+        "year": "2025-06",
         "dims": {
             "width": 1919,
             "height": 1060
         },
-        "description": "Emerging Assemblages: Navigating Shifting Ecologies is a digital platform that hosts the research behing the Kosovo Pavilion at the Venice Biennale 2025. The website serves as a dynamic space to explore the themes and narratives presented in the pavilion. More specifically, the pavilion explores shifting seasonal patterns and ecological disruptions, particularly in relation to agricultural change and species migration."
+        "description": "Emerging Assemblages: Navigating Shifting Ecologies is a digital platform that hosts the research behind the Kosovo Pavilion at the Venice Biennale 2025. The website serves as a dynamic space to explore the themes and narratives presented in the pavilion. More specifically, the pavilion explores shifting seasonal patterns and ecological disruptions, particularly in relation to agricultural change and species migration."
     },
     {
         "type": "web",
+        "meta": { "tag": "research", "nature": "personal" },
         "title": "Itzal",
         "imgUrl": "itzal.png",
         "pageUrl": "https://neriiacopo.github.io/itzal-landingpage/",
+        "year": "2022-08",
         "dims": {
             "width": 1919,
             "height": 1060
@@ -80,23 +93,14 @@
     },
 
     {
-        "type": "",
-        "title": "Latent Space Navigator",
-        "imgUrl": "latent-space-navigator.png",
-        "pageUrl": "https://neriiacopo.github.io/LatentSpaceNavigator/",
-        "dims": {
-            "width": 1919,
-            "height": 1060
-        }
-    },
-
-    {
         "type": "pdf",
+        "meta": { "tag": "article", "nature": "academia" },
         "title": "Mimesis and Machinic Agency",
         "imgUrl": "mimesis.png",
         "pdfUrl": "Mimesis-and-machinic-agency.pdf",
         "pageUrl": "https://2024.xcoax.org/pdf/negueruela.pdf",
         "mobileUrl": "https://2024.xcoax.org/pdf/negueruela.pdf",
+        "year": "2024-06",
         "dims": {
             "width": 1919,
             "height": 1060
@@ -105,11 +109,13 @@
     },
     {
         "type": "pdf",
+        "meta": { "tag": "article", "nature": "academia" },
         "title": "Clip and the City",
         "imgUrl": "clip-and-the-city.png",
         "pdfUrl": "Clip-and-the-City.pdf",
         "pageUrl": "https://doi.org/10.60152/eun81fru",
         "mobileUrl": "https://doi.org/10.60152/eun81fru",
+        "year": "2023-06",
         "dims": {
             "width": 1919,
             "height": 1060
@@ -118,11 +124,13 @@
     },
     {
         "type": "pdf",
+        "meta": { "tag": "article", "nature": "commissioned" },
         "title": "Cityscapes Transformed",
         "imgUrl": "cityscapes-transformed.png",
         "pdfUrl": "Cityscapes-transformed.pdf",
         "pageUrl": "https://disegno.mome.hu/lapszamok/disegno-2023-1/#neri",
         "mobileUrl": "https://disegno.mome.hu/lapszamok/disegno-2023-1/#neri",
+        "year": "2024-05",
         "dims": {
             "width": 1919,
             "height": 1060
@@ -131,9 +139,11 @@
     },
     {
         "type": "web",
-        "title": "VORD",
-        "imgUrl": "vord.png",
-        "pageUrl": "https://dvstudies.github.io/vord/",
+        "meta": { "tag": "research", "nature": "commissioned" },
+        "title": "VORD I",
+        "imgUrl": "vord_II.png",
+        "pageUrl": "https://dvstudies.github.io/vord_website/",
+        "year": "2025-09",
         "dims": {
             "width": 1919,
             "height": 1060
@@ -141,10 +151,55 @@
         "description": "VORD (Visual Open Research Data) is a swissuniversities-funded project that develops innovative techniques for extracting quantitative insights from large-scale cultural heritage datasets. By combining advanced machine learning models for color, composition, and semantic embedding analysis, VORD shifts from whole-image interpretation to fine-grained, object-level understanding. This methodology enhances model transparency and interpretability, offering new tools for researchers, curators, and educators while promoting open data reuse and interoperability across art historical databases."
     },
     {
+        "type": "img",
+        "meta": { "tag": "research", "nature": "commissioned" },
+        "title": "Drumming for Love",
+        "imgUrl": "drumming-for-love.jpg",
+        "imgs": [
+            "drumming-for-love/drumming-for-love.jpg",
+            "drumming-for-love/drumming-for-love-anim.gif",
+            "drumming-for-love/drumming-for-love-2.jpg",
+            "drumming-for-love/drumming-for-love-3.jpg",
+            "drumming-for-love/drumming-for-love-4.jpg"
+        ],
+        "pageUrl": "https://ars.electronica.art/starts-prize/en/drumming-for-love/",
+        "year": "2025-12",
+        "dims": {
+            "width": 1919,
+            "height": 1060
+        },
+        "picby": "Giorgia Mirabile",
+        "description": "Drumming for Love is an award-winning installation and research project by Erze Dinarama in collaboration with Iacopo Neri that investigates the political economy of drought governance and water scarcity along Italy's Po River. Through a multi-layered combination of spatial mapping and digital fabrication, the project translates ecological data and the vibrational communications of riverbed aquatic insects into five custom-built interactive devices. By juxtaposing administrative thresholds with more-than-human communication systems, the work challenges top-down environmental policy, turning scientific measurements and fieldwork into a tactile, sensory counter-device that invites the public to renegotiate shared hydrological futures."
+    },
+    {
+        "type": "img",
+        "meta": { "tag": "research", "nature": "commissioned" },
+        "title": "Artifacts of the Future - Face Scanner",
+        "imgUrl": "face-scanner.jpeg",
+        "imgs": [
+            "face-scanner/face-scanner-0.jpeg",
+            "face-scanner/face-scanner-1.jpeg",
+            "face-scanner/face-scanner-2.jpeg",
+            "face-scanner/face-scanner-anim.gif",
+            "face-scanner/face-scanner-3.png",
+            "face-scanner/face-scanner-4.jpeg"
+        ],
+        "pageUrl": "https://www.artefactsofthefuture.ethz.ch/face-scanner-2",
+        "year": "2026-07",
+        "dims": {
+            "width": 1919,
+            "height": 1060
+        },
+        "picby": "Arthur Heck",
+        "description": "Face Scanner, 2075 is a speculative artwork by Erzë Dinarama, in collaboration with Iacopo Neri for the ETH Zürich exhibition 'Artefacts of the Future,' that critically examines the ambient rise of biometric surveillance and automated facial interpretation. Beyond its narrative framing on visual ethics, the project centers on a custom computational design pipeline developed for Rhinoceros 3D to bridge real-time computer vision and 3D modeling. By capturing live gaze patterns via Google MediaPipe and streaming this spatial data directly into Grasshopper/Rhino, the workflow allows designer to deforms and manipulates 3D geometry with their eyes, and the 3D printed sculpture is one example."
+    },
+    {
         "type": "web",
+        "meta": { "tag": "research", "nature": "personal" },
         "title": "Funding of Sight",
         "imgUrl": "funding-of-sight.png",
         "pageUrl": "https://neriiacopo.github.io/thefundingofsight/",
+        "year": "2026-06",
         "dims": {
             "width": 1919,
             "height": 1060
@@ -153,15 +208,38 @@
     },
     {
         "type": "web",
+        "meta": { "tag": "app", "nature": "commissioned" },
         "title": "Tracce",
         "imgUrl": "tracce.png",
         "pageUrl": "https://www.tracce.app",
         "mobileUrl": "https://www.tracce.app",
+        "year": "2026-01",
         "dims": {
             "width": 1919,
             "height": 1060
         },
 
         "description": "Tracce is a web application developed to enhance the autonomy of people with reduced mobility in the city of Monza by transforming everyday experiences into actionable urban planning data. Centered on a user-experience (UX) and participatory design methodology, the app provides personalized, accessible route planning that factors in sidewalk widths, ramps, and pedestrian lighting, while offering a second path alternative to the standard fastest route. Through a georeferenced crowdsourced reporting system, Tracce empowers citizens to flag physical barriers directly on the map, creating a dynamic data layer that actively assists local authorities in updating and implementing the city's Plan for the Elimination of Architectural Barriers (PEBA)."
+    },
+
+    {
+        "type": "img",
+        "meta": { "tag": "research", "nature": "commissioned" },
+        "title": "Afterlands",
+        "imgUrl": "afterlands.png",
+        "imgs": [
+            "afterlands/afterlands_1.png",
+            "afterlands/afterlands_2.png",
+            "afterlands/afterlands_3.png",
+            "afterlands/afterlands_4.png"
+        ],
+        "pageUrl": null,
+        "year": "2024-12",
+        "dims": {
+            "width": 1919,
+            "height": 1060
+        },
+        "picby": "Iacopo Neri",
+        "description": "Afterlands (Pärastmaad) is a shortlisted curatorial proposal for the Tallinn Architecture Biennale (TAB) 2026 that investigates the tension between technological acceleration and the persistence of socio-ecological systems. Grounded in the unique context of Estonia, the proposal explores how synthetic intelligence, predictive infrastructures, and algorithmic control reconfigure contemporary dwelling and territorial agency. Through three central polarities (Latent Geographies vs Persistent Territories, Architectures of Bias & Control vs Spaces of Creative Resistance, and New World Order vs Feminist Ecologies), Afterlands framework activates architectural design as a site of productive friction, challenging algorithmic urgency to reclaim temporal wisdom, material intelligence, and collective democratic encounter."
     }
 ]

@@ -1,7 +1,13 @@
 import { Typography, Box } from "@mui/material";
 import { useEffect, useState } from "react";
 
-export default function ChromeViewport({ content, maximized, onLoad }) {
+export default function ChromeViewport({
+    content,
+    maximized,
+    onLoad,
+    refreshKey = 0,
+    zoomLevel = 1,
+}) {
     const [delayedMaximized, setDelayedMaximized] = useState(false);
 
     useEffect(() => {
@@ -15,34 +21,6 @@ export default function ChromeViewport({ content, maximized, onLoad }) {
 
     return (
         <>
-            {/* {delayedMaximized ? (
-                <iframe
-                    src={`${content.pageUrl}`}
-                    style={{
-                        width: "100%",
-                        height: "101%",
-                        minHeight: "50vh",
-                        // pointerEvents: active ? "auto" : "none",
-                        scrolling: "no",
-                        border: "none",
-                    }}
-                    title={content.title}
-                    onLoad={() => onLoad(true)}
-                />
-            ) : (
-                <img
-                    src={`/img/desktop/${content.imgUrl}`}
-                    alt={content.title}
-                    draggable={false}
-                    onLoad={() => onLoad(true)}
-                    style={{
-                        maxWidth: "100%",
-                        maxHeight: "100%",
-                        objectFit: "contain",
-                    }}
-                />
-            )} */}
-
             {!maximized ? (
                 <img
                     src={`/img/desktop/${content.imgUrl}`}
@@ -56,19 +34,32 @@ export default function ChromeViewport({ content, maximized, onLoad }) {
                     }}
                 />
             ) : delayedMaximized ? (
-                <iframe
-                    src={`${content.pageUrl}`}
+                <div
                     style={{
                         width: "100%",
-                        height: "101%",
+                        height: "100.5%",
                         minHeight: "50vh",
-                        // pointerEvents: active ? "auto" : "none",
-                        scrolling: "no",
-                        border: "none",
+                        overflow: "hidden",
+                        position: "relative",
                     }}
-                    title={content.title}
-                    onLoad={() => onLoad(true)}
-                />
+                >
+                    <iframe
+                        key={refreshKey}
+                        src={`${content.pageUrl}`}
+                        style={{
+                            width: `${100 / zoomLevel}%`,
+                            height: `${100 / zoomLevel}%`,
+                            // pointerEvents: active ? "auto" : "none",
+                            scrolling: "no",
+                            border: "none",
+                            transform: `scale(${zoomLevel})`,
+                            transformOrigin: "0 0",
+                            transition: "transform 0.2s ease",
+                        }}
+                        title={content.title}
+                        onLoad={() => onLoad(true)}
+                    />
+                </div>
             ) : null}
         </>
     );
